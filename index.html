@@ -30,10 +30,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .cbox p{margin-top:1.1rem;font-size:clamp(1rem,2vw,1.5rem);color:var(--accent);font-weight:600}
 .hint{margin-top:1.6rem;font-size:.95rem;color:var(--muted);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-#deck{position:absolute;inset:0;opacity:0;pointer-events:none;font-size:calc(clamp(14px,1.35vw,19px)*var(--scale));transition:opacity 1s}
+#deck{position:absolute;inset:0;opacity:0;pointer-events:none;font-size:calc(clamp(14px,1.35vw,26px)*var(--scale));transition:opacity 1s}
 .inside #deck{opacity:1;pointer-events:auto}
 #track{display:flex;height:100%;transition:transform .85s cubic-bezier(.65,0,.35,1)}
-.panel{--c:var(--accent);width:min(1120px,100%);max-height:100%;overflow:auto;padding:1.8em 2.1em;border-radius:22px;background:rgba(10,18,42,var(--po));backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border:1px solid rgba(255,255,255,.12);border-top:4px solid var(--c);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel{--c:var(--accent);width:min(max(1120px,68vw),100%);max-height:100%;overflow:auto;padding:1.8em 2.1em;border-radius:22px;background:rgba(10,18,42,var(--po));backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border:1px solid rgba(255,255,255,.12);border-top:4px solid var(--c);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .head{display:flex;align-items:center;gap:.9em;margin-bottom:1.1em}
 .badge{flex:none;width:2.7em;height:2.7em;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--navy);font-weight:800;font-size:1.05em}
 h2{font-size:1.85em;line-height:1.15;font-weight:800}
@@ -70,14 +70,14 @@ small.h{color:var(--muted);display:block;margin-top:.25rem;font-size:.78rem}
 #login input{width:100%;margin:.7rem 0;padding:.6rem;border-radius:8px;border:1px solid #2d3d6e;background:#18244a;color:#fff;font:inherit}
 #toast{position:fixed;left:50%;bottom:4.5rem;translate:-50% 0;z-index:90;padding:.6rem 1.1rem;border-radius:10px;background:#111c3d;border:1px solid var(--accent);opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.on{opacity:1}
-.slide{flex:0 0 100%;display:grid;place-items:center;align-content:center;padding:4.2rem 5vw 4.4rem}
+.slide{flex:0 0 100%;display:grid;place-items:center;align-content:center;padding:4.2rem max(5vw,env(safe-area-inset-right,0px)) 4.4rem max(5vw,env(safe-area-inset-left,0px))}
 .slide.on .panel>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.09s + .25s)}
 .fx #track{display:block;position:relative}
 .fx .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
 .fx .slide.on{opacity:1;pointer-events:auto}
 .ctr{text-align:center}.ctr .head,.ctr .chips{justify-content:center}.ctr li{padding-left:0}.ctr li::before{display:none}
 .row button{padding:.4rem .8rem;border-radius:8px;border:1px solid #2d3d6e;background:#18244a}
-#admin{position:fixed;inset:0;z-index:70;background:#0a1020;display:none;grid-template-columns:250px minmax(0,1fr) minmax(320px,44%);font-size:14px}
+#admin{position:fixed;inset:0;z-index:70;background:#0a1020;display:none;grid-template-columns:clamp(200px,18vw,250px) minmax(0,1fr) minmax(300px,38%);font-size:14px}
 #admin.open{display:grid}
 #admin button{font:inherit;color:#fff}
 .sb{border-right:1px solid #22305c;background:#0d1530;display:flex;flex-direction:column;min-height:0;padding:calc(env(safe-area-inset-top,0px) + .8rem) .8rem .8rem}
@@ -111,8 +111,21 @@ small.h{color:var(--muted);display:block;margin-top:.25rem;font-size:.78rem}
 .pv .panel>*{opacity:1;transform:none;animation:none!important}
 .pcover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:4cqw}
 .pv .cbox{padding:3cqw}.pv .cbox h1{font-size:5.2cqw}.pv .cbox p{font-size:1.9cqw;margin-top:1cqw}
-@media (max-width:900px){#admin.open{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) 34%}.sb{max-height:38vh;border-right:0}.pvs{border-left:0;border-top:1px solid #22305c}}
 @media (max-width:700px){.nb{display:none}.panel{padding:1.2em}}
+.sm{display:none}.mnav{display:none}
+#dots{flex-wrap:wrap;justify-content:center}
+@media (max-width:700px){.cbox{padding:1.5rem 1.2rem}.panel{border-radius:16px}.sm{display:inline}.lg{display:none}#dots{max-width:40vw}#bar{gap:.6em}}
+@media (max-height:520px){.slide{padding:2.6rem max(4vw,env(safe-area-inset-right,0px)) 3.2rem max(4vw,env(safe-area-inset-left,0px))}.head{margin-bottom:.6em}h2{font-size:1.5em}#bar{bottom:calc(env(safe-area-inset-bottom,0px) + .4rem)}.cbox h1{font-size:clamp(1.6rem,5vw,3rem)}.cbox{padding:1rem 1.4rem}.hint{margin-top:.8rem}#cover{padding:3rem 5vw 1rem}}
+@media (pointer:coarse){#dots i{width:.9em;height:.9em}#dots i.on{width:2em}.mini{padding:.55rem .85rem}.nb{width:3.4em;height:3.4em}}
+@media (max-width:900px){
+#admin.open{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+#admin .sb,#admin .ed,#admin .pvs{grid-row:1;grid-column:1;display:none;border:0;min-height:0}
+#admin[data-pane=list] .sb{display:flex}#admin[data-pane=edit] .ed{display:block}#admin[data-pane=pv] .pvs{display:block}
+#admin input,#admin textarea,#admin select{font-size:16px}
+.mnav{grid-row:2;display:flex;gap:.4rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom,0px));background:#0d1530;border-top:1px solid #22305c}
+.mnav button{flex:1;padding:.75rem .2rem;border-radius:9px;border:1px solid #2d3d6e;background:#18244a}
+.mnav button.on{background:var(--accent);color:var(--navy);font-weight:700}}
+#admin .nv button.on,#admin .mnav button.on{color:var(--navy)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -120,12 +133,12 @@ small.h{color:var(--muted);display:block;margin-top:.25rem;font-size:.78rem}
 <div id="stage">
   <div class="layer" id="b1"><div class="zw"><img alt="Gedung kantor Bawaslu" src="assets/gedung.jpg"></div><div class="shade"></div></div>
   <div class="layer" id="b2"><div class="zw"><img alt="Ruang front office Bawaslu" src="assets/front-office.jpg"></div><div class="shade"></div></div>
-  <div id="cover"><div class="cbox"><h1 id="cT"></h1><p id="cS"></p><div class="hint">Klik atau tekan panah kanan untuk masuk</div></div></div>
+  <div id="cover"><div class="cbox"><h1 id="cT"></h1><p id="cS"></p><div class="hint" id="hint">Klik atau tekan panah kanan untuk masuk</div></div></div>
   <div id="deck">
     <div id="track"></div>
     <button class="nb" id="prev" aria-label="Sebelumnya">‹</button>
     <button class="nb" id="next" aria-label="Berikutnya">›</button>
-    <div id="bar"><button class="pill" id="home">Kembali ke gedung</button><div id="dots"></div><span class="pill" id="count"></span></div>
+    <div id="bar"><button class="pill" id="home" aria-label="Kembali ke gedung"><span class="lg">Kembali ke gedung</span><span class="sm">⌂</span></button><div id="dots"></div><span class="pill" id="count"></span><button class="pill" id="fs" aria-label="Layar penuh">⛶</button></div>
   </div>
 </div>
 <button class="pill" id="adminBtn">Masuk</button>
@@ -192,20 +205,20 @@ function start(){if(state!=="cover")return;state="zooming";$("#stage").classList
 function reset(){state="cover";$("#stage").classList.remove("zoom","inside")}
 function jump(i){$("#stage").classList.add("zoom","inside");state="deck";go(i)}
 $("#stage").addEventListener("click",e=>{if(state==="cover"&&!e.target.closest("button"))start()});
-$("#next").onclick=()=>go(idx+1);$("#prev").onclick=()=>go(idx-1);$("#home").onclick=reset;
+$("#next").onclick=()=>go(idx+1);$("#prev").onclick=()=>go(idx-1);$("#home").onclick=reset;$("#fs").onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()};if(!document.documentElement.requestFullscreen)$("#fs").style.display="none";if(matchMedia("(hover:none)").matches)$("#hint").textContent="Ketuk layar untuk masuk";
 $("#dots").onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};
 addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$("#admin").classList.contains("open"))return;
   if(state==="cover"&&["ArrowRight","Enter"," "].includes(e.key)){e.preventDefault();start()}
   else if(state==="deck"){if(e.key==="ArrowRight"||e.key===" ")go(idx+1);if(e.key==="ArrowLeft")go(idx-1);if(e.key==="Home")reset()}});
-let tx=null;$("#deck").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
-$("#deck").addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(idx+(d<0?1:-1));tx=null});
+let tx=null,ty=0;$("#deck").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("#deck").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(idx+(dx<0?1:-1));tx=null});
 /* ---- login admin ---- */
 $("#adminBtn").onclick=()=>{if(token){$("#admin").classList.toggle("open");renderAdmin()}else{$("#le").textContent="";$("#lh").textContent=API?"":"Mode demo, kata sandi: admin123";$("#login").classList.add("open");$("#pw").focus()}};
 $("#lc").onclick=()=>$("#login").classList.remove("open");
 $("#lf").onsubmit=async e=>{e.preventDefault();try{const r=await api("login",{password:$("#pw").value});
   if(!r.ok)return $("#le").textContent=r.error||"Gagal masuk";token=r.token;$("#login").classList.remove("open");$("#pw").value="";$("#adminBtn").textContent="Admin";$("#admin").classList.add("open");renderAdmin()}catch(err){$("#le").textContent="Server tidak terjangkau: "+(err.message||err)}};
 /* ---- panel admin: sidebar + editor + pratinjau ---- */
-let pvMode="slide",dnd=null;
+let pvMode="slide",dnd=null,mobPane="list";const isMob=()=>matchMedia("(max-width:900px)").matches;
 const mvA=(a,i,j)=>{if(j<0||j>=a.length||i===j)return;const [x]=a.splice(i,1);a.splice(j,0,x)};
 function refresh(){render();renderAdmin()}
 function moveItem(k,i,j){if(k==="slides"){if(j<0||j>=D.slides.length)return;mvA(D.slides,i,j);sel=j}else mvA(D.slides[sel][k],i,j);refresh()}
@@ -236,20 +249,21 @@ function renderAdmin(){const st=$(".ed")?$(".ed").scrollTop:0,s=D.settings,c=D.s
   <label>Gelap latar front office (${s.shade})</label><input type="range" min="0.1" max="0.9" step="0.01" data-s="shade" value="${s.shade}">
   ${[["bg1","Latar halaman awal (gedung)"],["bg2","Latar slide (front office)"]].map(([k,n])=>`<hr><label>${n}</label><input data-s="${k}" placeholder="${(s[k]||"").startsWith("data:")?"(gambar unggahan)":"Tempel URL gambar, atau unggah"}" value="${(s[k]||"").startsWith("data:")?"":esc(s[k])}"><input type="file" accept="image/*" data-bg="${k}" style="margin-top:.4rem"><div class="row"><button data-bgreset="${k}">Pakai gambar bawaan</button></div>`).join("")}`
   :`<h3>Slide ${sel+1} dari ${D.slides.length}</h3><div class="grp"><label>Judul</label><input data-f="title" value="${esc(c.title)}"><label>Badge (huruf pendek)</label><input data-f="badge" value="${esc(c.badge)}"><label>Warna slide</label><input type="color" data-f="color" value="${esc(c.color||s.accent)}"><label>Rata teks</label><select data-f="align"><option value="left" ${c.align!=="center"?"selected":""}>Kiri</option><option value="center" ${c.align==="center"?"selected":""}>Tengah</option></select><label>Kalimat pembuka</label><textarea data-f="lead">${esc(c.lead)}</textarea></div>${LE("cards","Kartu",c.cards,1)}${LE("bullets","Poin",c.bullets,1)}<div class="grp"><label>Label chip</label><input data-f="chipsLabel" value="${esc(c.chipsLabel)}"></div>${LE("chips","Chip",c.chips,0)}${LE("notes","Catatan",c.notes,1)}`;
-  $("#admin").innerHTML=`<nav class="sb">${side}</nav><main class="ed">${ed}</main><section class="pvs"><div class="tb" style="margin-top:0"><button class="mini ${pvMode==="slide"?"primary":""}" data-pvm="slide">Slide ini</button><button class="mini ${pvMode==="cover"?"primary":""}" data-pvm="cover">Halaman awal</button></div><div class="pv" id="pv"></div><small class="h">Pratinjau langsung. Klik Simpan ke server agar tersimpan.</small></section>`;
-  $(".ed").scrollTop=st;pv()}
+  $("#admin").innerHTML=`<nav class="sb">${side}</nav><main class="ed">${ed}</main><section class="pvs"><div class="tb" style="margin-top:0"><button class="mini ${pvMode==="slide"?"primary":""}" data-pvm="slide">Slide ini</button><button class="mini ${pvMode==="cover"?"primary":""}" data-pvm="cover">Halaman awal</button></div><div class="pv" id="pv"></div><small class="h">Pratinjau langsung. Klik Simpan ke server agar tersimpan.</small></section><div class="mnav">${[["list","Daftar"],["edit","Edit"],["pv","Pratinjau"]].map(([k,n])=>`<button data-pane="${k}" class="${mobPane===k?"on":""}">${n}</button>`).join("")}<button data-save class="on">Simpan</button></div>`;
+  $("#admin").dataset.pane=mobPane;$(".ed").scrollTop=st;pv()}
 $("#admin").addEventListener("input",e=>{const t=e.target,d=t.dataset,c=D.slides[sel];
   if(d.s){const k=d.s;D.settings[k]=t.type==="range"?+t.value:t.value;applySettings();pv();if(t.type==="range")t.previousElementSibling.textContent=t.previousElementSibling.textContent.replace(/\(.*\)/,`(${t.value}${k==="blur"?"px":k==="fontScale"?"x":k==="zoomSec"||k==="autoplay"?" dtk":k==="zoomX"||k==="zoomY"?"%":""})`)}
   else if(d.f){c[d.f]=t.value;if(d.f==="title"){const n=document.querySelector(".si.on .n");if(n)n.textContent=(sel+1)+". "+t.value}render();pv()}
   else if(d.list){const L=c[d.list];if(d.p!=null)L[+d.i][+d.p]=t.value;else L[+d.i]=t.value;render();pv()}});
 $("#admin").addEventListener("click",async e=>{const t=e.target,d=t.dataset||{},si=t.closest("[data-sel]");
-  if(d.tab){tab=d.tab;pvMode=tab==="t"?"cover":"slide";renderAdmin()}
+  if(d.tab){tab=d.tab;pvMode=tab==="t"?"cover":"slide";if(isMob())mobPane="edit";renderAdmin()}
+  else if(d.pane){mobPane=d.pane;renderAdmin()}
   else if(d.pvm){pvMode=d.pvm;renderAdmin()}
   else if(d.sa)slideAct(d.sa);
   else if(d.la){const k=d.list,i=+d.i,arr=D.slides[sel][k];
     if(d.la==="add"){arr.push(k==="chips"?"Chip baru":["Judul baru","Isi"]);refresh()}
     else if(d.la==="del"){arr.splice(i,1);refresh()}else moveItem(k,i,i+(d.la==="up"?-1:1))}
-  else if(si&&!t.classList.contains("hd")){sel=+si.dataset.sel;pvMode="slide";renderAdmin();$(".ed").scrollTop=0}
+  else if(si&&!t.classList.contains("hd")){sel=+si.dataset.sel;pvMode="slide";if(isMob())mobPane="edit";renderAdmin();$(".ed").scrollTop=0}
   else if(d.bgreset){D.settings[d.bgreset]="";applySettings();renderAdmin()}
   else if(d.reset!=null){D=clone(DEFAULT);sel=0;applySettings();refresh();toast("Dikembalikan ke bawaan (belum disimpan)")}
   else if(d.close!=null){$("#admin").classList.remove("open");if(state==="deck")go(sel)}
