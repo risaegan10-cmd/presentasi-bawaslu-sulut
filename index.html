@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Transformasi Bawaslu Menuju Pemilu 2029</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#f4f7ff;--muted:#b9c4e0;--accent:#ffd23f;--po:.66;--blur:14px;--scale:1;--zoom:2.6s;--navy:#0b1226;--sh:.55;--zx:50%;--zy:65%;--ff:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--ink:#f4f7ff}}
+:root[data-theme="dark"]{--ink:#f4f7ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#050a18;color:var(--ink);font-family:var(--ff)}
+button{font:inherit;cursor:pointer;color:inherit}
+#stage{position:fixed;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0;overflow:hidden}
+.zw{position:absolute;left:50%;top:50%;width:max(100vw,133.34vh);aspect-ratio:4/3;translate:-50% -50%;transform-origin:var(--zx) var(--zy)}
+.zw img{width:100%;height:100%;display:block;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(5,10,24,.55),rgba(5,10,24,.1) 45%,rgba(5,10,24,.5));transition:opacity 1s}
+#b2{opacity:0}
+#b2 .zw{transform:scale(1.18);transform-origin:50% 55%}
+#b2 .shade{background:linear-gradient(rgba(5,10,24,calc(var(--sh) - .12)),rgba(5,10,24,var(--sh)))}
+.zoom #b1 .zw{transform:scale(9);transition:transform var(--zoom) cubic-bezier(.7,0,.3,1)}
+.zoom #b1 .shade{opacity:0}
+.zoom #b2{opacity:1;transition:opacity calc(var(--zoom)*.4) ease calc(var(--zoom)*.55)}
+.zoom #b2 .zw{transform:scale(1);transition:transform calc(var(--zoom) + 1.6s) cubic-bezier(.2,.7,.2,1)}
+#cover{position:absolute;inset:0;display:grid;place-items:center;padding:5rem 5vw 3rem;text-align:center;transition:opacity .7s}
+.zoom #cover{opacity:0;pointer-events:none}
+.cbox{max-width:980px;padding:2.2rem 2.6rem;border-radius:26px;background:rgba(8,14,34,.58);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.cbox h1{font-size:clamp(2.1rem,6.4vw,5rem);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+.cbox p{margin-top:1.1rem;font-size:clamp(1rem,2vw,1.5rem);color:var(--accent);font-weight:600}
+.hint{margin-top:1.6rem;font-size:.95rem;color:var(--muted);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+#deck{position:absolute;inset:0;opacity:0;pointer-events:none;font-size:calc(clamp(14px,1.35vw,19px)*var(--scale));transition:opacity 1s}
+.inside #deck{opacity:1;pointer-events:auto}
+#track{display:flex;height:100%;transition:transform .85s cubic-bezier(.65,0,.35,1)}
+.panel{--c:var(--accent);width:min(1120px,100%);max-height:100%;overflow:auto;padding:1.8em 2.1em;border-radius:22px;background:rgba(10,18,42,var(--po));backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border:1px solid rgba(255,255,255,.12);border-top:4px solid var(--c);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.head{display:flex;align-items:center;gap:.9em;margin-bottom:1.1em}
+.badge{flex:none;width:2.7em;height:2.7em;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--navy);font-weight:800;font-size:1.05em}
+h2{font-size:1.85em;line-height:1.15;font-weight:800}
+.lead{font-size:1.4em;line-height:1.4;margin:.4em 0 .8em}
+li{list-style:none;position:relative;padding-left:1.3em;margin:.75em 0;line-height:1.45;font-size:1.08em}
+li::before{content:"";position:absolute;left:0;top:.6em;width:.5em;height:.5em;border-radius:50%;background:var(--c)}
+li b,.note b,.lab{color:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9em;margin:.4em 0 1em}
+.card{padding:1em 1.1em;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.card h4{font-size:1.05em;margin-bottom:.35em}
+.card p{font-size:.88em;line-height:1.45;color:var(--muted)}
+.lab{font-weight:700;margin:.8em 0 .5em}
+.chips{display:flex;flex-wrap:wrap;gap:.5em;margin-bottom:.9em}
+.chips span{padding:.3em .85em;border-radius:99px;border:1px solid var(--c);font-size:.9em}
+.note{margin:.7em 0;line-height:1.5;font-size:1.05em}
+.panel>*{opacity:0;transform:translateY(14px)}
+@keyframes up{to{opacity:1;transform:none}}
+.nb{position:absolute;top:50%;translate:0 -50%;width:3em;height:3em;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,18,42,.55);backdrop-filter:blur(6px);font-size:1.3em;z-index:5}
+.nb:hover{background:var(--accent);color:var(--navy)}
+#prev{left:1.2vw}#next{right:1.2vw}
+#bar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);display:flex;align-items:center;justify-content:center;gap:1.2em;z-index:5}
+#dots{display:flex;gap:.55em}
+#dots i{width:.7em;height:.7em;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s}
+#dots i.on{background:var(--accent);width:2em;border-radius:99px}
+.pill{padding:.45em 1em;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(10,18,42,.6);backdrop-filter:blur(6px);font-size:.85em}
+#adminBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:60}
+#adminBtn:hover,.pill:hover{background:var(--accent);color:var(--navy)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.primary{background:var(--accent)!important;color:var(--navy)!important;font-weight:700}
+small.h{color:var(--muted);display:block;margin-top:.25rem;font-size:.78rem}
+#login{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(3,6,16,.7)}
+#login.open{display:grid}
+#login form,#login .box{width:min(340px,90vw);background:#0f1830;border:1px solid #2d3d6e;border-radius:16px;padding:1.4rem}
+#login input{width:100%;margin:.7rem 0;padding:.6rem;border-radius:8px;border:1px solid #2d3d6e;background:#18244a;color:#fff;font:inherit}
+#toast{position:fixed;left:50%;bottom:4.5rem;translate:-50% 0;z-index:90;padding:.6rem 1.1rem;border-radius:10px;background:#111c3d;border:1px solid var(--accent);opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+.slide{flex:0 0 100%;display:grid;place-items:center;align-content:center;padding:4.2rem 5vw 4.4rem}
+.slide.on .panel>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.09s + .25s)}
+.fx #track{display:block;position:relative}
+.fx .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
+.fx .slide.on{opacity:1;pointer-events:auto}
+.ctr{text-align:center}.ctr .head,.ctr .chips{justify-content:center}.ctr li{padding-left:0}.ctr li::before{display:none}
+.row button{padding:.4rem .8rem;border-radius:8px;border:1px solid #2d3d6e;background:#18244a}
+#admin{position:fixed;inset:0;z-index:70;background:#0a1020;display:none;grid-template-columns:250px minmax(0,1fr) minmax(320px,44%);font-size:14px}
+#admin.open{display:grid}
+#admin button{font:inherit;color:#fff}
+.sb{border-right:1px solid #22305c;background:#0d1530;display:flex;flex-direction:column;min-height:0;padding:calc(env(safe-area-inset-top,0px) + .8rem) .8rem .8rem}
+.sb h3{margin-bottom:.7rem}
+.nv{display:flex;gap:.4rem;margin-bottom:.7rem}.nv button{flex:1;padding:.5rem;border-radius:8px;border:1px solid #2d3d6e;background:#18244a}
+.nv button.on{background:var(--accent);color:var(--navy);font-weight:700}
+.sll{flex:1;overflow:auto;min-height:0}
+.si{display:flex;gap:.4rem;align-items:center;padding:.45rem .5rem;margin:.25rem 0;border-radius:8px;border:1px solid #2d3d6e;background:#18244a;cursor:pointer}
+.si.on{border-color:var(--accent);color:var(--accent)}
+.si .n{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hd{cursor:grab;color:#8fa0d0;padding:0 .25rem;user-select:none}
+.over{outline:2px dashed var(--accent)}
+.tb{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}
+.mini{padding:.3rem .6rem;border-radius:7px;border:1px solid #2d3d6e;background:#18244a;font-size:.85rem}
+.ed{overflow:auto;padding:calc(env(safe-area-inset-top,0px) + .8rem) 1.2rem 3rem;min-height:0}
+.ed h3{margin:.2rem 0 .6rem}
+.ed label{display:block;margin:.7rem 0 .25rem;color:var(--muted);font-size:.85rem}
+.ed input,.ed textarea,.ed select{width:100%;padding:.5rem .6rem;border-radius:8px;border:1px solid #2d3d6e;background:#18244a;color:#fff;font:inherit}
+.ed input[type=color]{height:2.4rem;padding:2px}.ed input[type=range],.ed input[type=file]{padding:0;border:0;background:none}
+.ed textarea{min-height:3.6rem;resize:vertical;line-height:1.4}
+.ed hr{border:0;border-top:1px solid #2d3d6e;margin:1rem 0}
+.grp{margin:1rem 0;padding:.8rem;border:1px solid #22305c;border-radius:12px;background:#0d1530}
+.gh{display:flex;justify-content:space-between;align-items:center}
+.it{display:flex;gap:.5rem;align-items:flex-start;margin:.5rem 0;padding:.5rem;border-radius:10px;background:#131d3d;border:1px solid #22305c}
+.fld{flex:1;display:grid;gap:.35rem}.ctl{display:flex;flex-direction:column;gap:.25rem}
+.pvs{border-left:1px solid #22305c;background:#080d1c;padding:calc(env(safe-area-inset-top,0px) + .8rem) 1rem 1rem;min-height:0;overflow:auto}
+.pv{container-type:inline-size;position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2d3d6e}
+.pbg{position:absolute;inset:0;background:center/cover}
+.pbg::after{content:"";position:absolute;inset:0;background:rgba(5,10,24,var(--sh))}
+.pv .slide{position:absolute;inset:0;padding:3em 4cqw;font-size:calc(1.35cqw*var(--scale))}
+.pv .panel>*{opacity:1;transform:none;animation:none!important}
+.pcover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:4cqw}
+.pv .cbox{padding:3cqw}.pv .cbox h1{font-size:5.2cqw}.pv .cbox p{font-size:1.9cqw;margin-top:1cqw}
+@media (max-width:900px){#admin.open{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) 34%}.sb{max-height:38vh;border-right:0}.pvs{border-left:0;border-top:1px solid #22305c}}
+@media (max-width:700px){.nb{display:none}.panel{padding:1.2em}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="b1"><div class="zw"><img alt="Gedung kantor Bawaslu" src="assets/gedung.jpg"></div><div class="shade"></div></div>
+  <div class="layer" id="b2"><div class="zw"><img alt="Ruang front office Bawaslu" src="assets/front-office.jpg"></div><div class="shade"></div></div>
+  <div id="cover"><div class="cbox"><h1 id="cT"></h1><p id="cS"></p><div class="hint">Klik atau tekan panah kanan untuk masuk</div></div></div>
+  <div id="deck">
+    <div id="track"></div>
+    <button class="nb" id="prev" aria-label="Sebelumnya">‹</button>
+    <button class="nb" id="next" aria-label="Berikutnya">›</button>
+    <div id="bar"><button class="pill" id="home">Kembali ke gedung</button><div id="dots"></div><span class="pill" id="count"></span></div>
+  </div>
+</div>
+<button class="pill" id="adminBtn">Masuk</button>
+<div id="login"><form id="lf"><h3>Masuk admin</h3><input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password"><small class="h" id="lh"></small><small class="h" id="le" style="color:#ff8a9a"></small><div class="row"><button type="submit" class="pill primary">Masuk</button><button type="button" class="pill" id="lc">Batal</button></div></form></div>
+<aside id="admin"></aside>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script>
+const API=((window.APP_CONFIG||{}).API_URL||"").trim();
+const DB1=document.querySelector("#b1 img").src,DB2=document.querySelector("#b2 img").src;
+const FONTS={sans:'"Segoe UI",system-ui,-apple-system,Roboto,sans-serif',serif:'Georgia,"Times New Roman",serif',round:'"Trebuchet MS",Verdana,sans-serif'};
+const DEFAULT={settings:{bg1:"",bg2:"",shade:.55,font:"sans",transition:"slide",autoplay:0,zoomX:50,zoomY:65,coverTitle:"Transformasi Bawaslu Menuju Pemilu 2029",coverSub:"Command Center Bawaslu Provinsi sebagai Simpul Kendali Wilayah",accent:"#ffd23f",panelOpacity:.66,blur:14,fontScale:1,zoomSec:2.6},
+slides:[
+{badge:"★",title:"Command Center Bawaslu Provinsi sebagai Simpul Kendali Wilayah",color:"#ffd23f",lead:"Bawaslu Provinsi Sulawesi Utara, Supervisi Hibrida 7 Dimensi",bullets:[],cards:[],chipsLabel:"",chips:[],notes:[["Jangkar utama","transformasi kelembagaan (Renstra 2025–2029)"]]},
+{badge:"A",title:"Masalah empiris 2024–2026",color:"#ff6b81",lead:"",bullets:[["Rentang kendali ekstrem","1 anggota provinsi untuk >4.500 pengawas (930.616 pengawas ad hoc)"],["Command Center belum optimal","27 aplikasi terpisah, belum standar di 38 provinsi"],["Etik dan disiplin lemah","baru terdeteksi setelah jadi aduan atau sengketa DKPP"],["Infrastruktur timpang","96,5% kantor sewa/pinjam pakai; 39% sengketa proses (120 perkara) menumpuk di provinsi"],["Kepercayaan publik turun","81,6% (Jan 2025) menjadi 71,3% (Mei/Jun 2026); target citra positif 82%"]],cards:[],chipsLabel:"",chips:[],notes:[]},
+{badge:"B",title:"Teori dan pembelajaran internasional",color:"#a78bfa",lead:"",bullets:[["Gulick dan Mintzberg","rentang kendali lebar perlu standardisasi proses lewat telemetri digital"],["Dunleavy (Digital-Era Governance)","satukan 27 sistem, digitalisasi menyeluruh"],["Norris","provinsi sebagai simpul kendali wilayah (tata kelola multi-tingkat)"],["India (ECI)","cVIGIL dan respons 100 menit, dasar Dasbor Telemetri dan E-Compliance Warning"],["Brasil (TSE)","CIEDDE melawan disinformasi dan deepfake, dasar Meja Radar Siber dan Konsol Gakkumdu"]],cards:[],chipsLabel:"",chips:[],notes:[]},
+{badge:"C",title:"Rancangan: Command Center Wilayah dengan 6 modul",color:"#22d3ee",lead:"",bullets:[],cards:[["Dasbor Telemetri hingga Ad Hoc","27 aplikasi jadi satu layar; target 95% kualitas data pemilih 2029"],["Panel Supervisi Hibrida 7 Dimensi","Indikator hijau, kuning, merah untuk 15 kab/kota Sulut"],["Meja Radar Siber dan AI Dapil","Kampanye hitam, deepfake, netralitas ASN"],["Ruang Sidang Hibrida dan E-Legal Clinic","Sidang jarak jauh bagi Sangihe, Talaud, Sitaro"],["Konsol Terpadu Gakkumdu Wilayah","Bawaslu–Polda–Kejati, tenggat 14 hari perkara pidana"],["Pusat Krisis dan Komunikasi Cepat","Peringatan dini gangguan TPS, klarifikasi hoaks"]],chipsLabel:"7 dimensi pemantauan",chips:["Tahapan dan data pemilih","Pelanggaran dan tenggat","Sengketa proses","Etik dan disiplin dini","Produk hukum","Anggaran, BMN, SAKIP","Keterbukaan informasi"],notes:[]},
+{badge:"C",title:"Upgrading, Creating, dan dampak turunan",color:"#22d3ee",lead:"",bullets:[],cards:[],chipsLabel:"",chips:[],notes:[["Upgrading","IKU berjenjang dengan reward dan punishment; replikasi model harmonisasi kerja Sulut"],["Creating","gugus tugas lintas divisi (agile) dan Satgas alih status aset BMN"],["Dampak turunan","Liga Pengawas Pemuda (27.650 kader, 2029); E-Compliance Warning: saran yang diabaikan 3x24 jam otomatis jadi temuan pelanggaran administratif"]]},
+{badge:"D",title:"Peta jalan dan mitigasi risiko",color:"#4ade80",lead:"",bullets:[],cards:[["2027 Standardisasi","SK cetak biru 6 modul (Sulut pilot), revisi Perbawaslu 15/2020, PKS, kajian revisi UU"],["2028 Replikasi","UU baru, 38 provinsi, alih status aset BMN, pelatihan massal"],["2029 Operasional penuh","Kendali real-time Bawaslu RI, provinsi, kab/kota"]],chipsLabel:"",chips:[],notes:[["Revisi UU terlambat","jalankan Perbawaslu, PKS, IKU berjenjang di 2027; 80% transformasi tetap berjalan"],["Jaringan 3T","aplikasi offline-first dan audit luring"],["Keamanan siber","enkripsi berlapis, kerja sama BSSN, patuh UU PDP No. 27/2022"],["Anggaran","fokus integrasi 27 aplikasi; hemat dinas supervisi 35–40% di kepulauan dialihkan ke patroli siber dan pengawasan pemuda"]]}
+]};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D=null,idx=0,state="cover",token=null,sel=0,tab="s";
+const clone=o=>JSON.parse(JSON.stringify(o));
+/* ---- komunikasi server lewat fetch() (cadangan: google.script.run) ---- */
+const gsrOK=()=>typeof google!=="undefined"&&google.script&&google.script.run;
+const gsr=body=>new Promise((ok,no)=>google.script.run.withSuccessHandler(r=>ok(JSON.parse(r))).withFailureHandler(no).apiCall(JSON.stringify(body)));
+async function api(action,p={}){
+  if(!API){ // mode demo: server tiruan di browser
+    await new Promise(r=>setTimeout(r,250));
+    if(action==="get"){try{const v=localStorage.getItem("bw_demo");return{ok:true,data:v?JSON.parse(v):null}}catch(e){return{ok:true,data:null}}}
+    if(action==="login")return p.password==="admin123"?{ok:true,token:"demo"}:{ok:false,error:"Kata sandi salah"};
+    if(action==="save"){try{localStorage.setItem("bw_demo",JSON.stringify(p.data));return{ok:true}}catch(e){return{ok:false,error:"Penyimpanan browser tidak tersedia"}}}
+  }
+  const body={action,...p};
+  try{const r=action==="get"?await fetch(API+"?action=get"):await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});return await r.json()}
+  catch(e){if(gsrOK())return gsr(body);throw e}
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
+/* ---- tampilan ---- */
+function applySettings(){const s=D.settings,r=document.documentElement.style;
+  r.setProperty("--accent",s.accent);r.setProperty("--po",s.panelOpacity);r.setProperty("--blur",s.blur+"px");r.setProperty("--scale",s.fontScale);r.setProperty("--zoom",s.zoomSec+"s");
+  r.setProperty("--sh",s.shade);r.setProperty("--ff",FONTS[s.font]||FONTS.sans);r.setProperty("--zx",s.zoomX+"%");r.setProperty("--zy",s.zoomY+"%");
+  $("#b1 img").src=s.bg1||DB1;$("#b2 img").src=s.bg2||DB2;$("#stage").classList.toggle("fx",s.transition==="fade");
+  clearInterval(applySettings.t);if(+s.autoplay>0)applySettings.t=setInterval(()=>{if(state==="deck"&&!$("#admin").classList.contains("open"))go(idx>=D.slides.length-1?0:idx+1)},s.autoplay*1000);
+  $("#cT").textContent=s.coverTitle;$("#cS").textContent=s.coverSub}
+function slideHTML(s){let h=`<div class="head">${s.badge?`<span class="badge">${esc(s.badge)}</span>`:""}<h2>${esc(s.title)}</h2></div>`;
+  if(s.lead)h+=`<p class="lead">${esc(s.lead)}</p>`;
+  if(s.bullets.length)h+=`<ul>${s.bullets.map(([a,b])=>`<li>${a?`<b>${esc(a)}:</b> `:""}${esc(b)}</li>`).join("")}</ul>`;
+  if(s.cards.length)h+=`<div class="cards">${s.cards.map(([a,b])=>`<div class="card"><h4>${esc(a)}</h4><p>${esc(b)}</p></div>`).join("")}</div>`;
+  if(s.chips.length)h+=`${s.chipsLabel?`<div class="lab">${esc(s.chipsLabel)}</div>`:""}<div class="chips">${s.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`;
+  s.notes.forEach(([a,b])=>h+=`<p class="note">${a?`<b>${esc(a)}:</b> `:""}${esc(b)}</p>`);
+  return `<section class="slide"><div class="panel${s.align==="center"?" ctr":""}" style="--c:${esc(s.color||D.settings.accent)}">${h}</div></section>`}
+function render(){$("#track").innerHTML=D.slides.map(slideHTML).join("");
+  document.querySelectorAll(".panel").forEach(p=>[...p.children].forEach((c,i)=>c.style.setProperty("--i",i)));
+  $("#dots").innerHTML=D.slides.map((_,i)=>`<i data-i="${i}"></i>`).join("");
+  idx=Math.min(idx,D.slides.length-1);go(idx)}
+function go(n){n=Math.max(0,Math.min(D.slides.length-1,n));idx=n;$("#track").style.transform=D.settings.transition==="fade"?"none":`translateX(${-n*100}%)`;
+  document.querySelectorAll(".slide").forEach((e,i)=>e.classList.toggle("on",i===n));
+  document.querySelectorAll("#dots i").forEach((e,i)=>e.classList.toggle("on",i===n));
+  $("#count").textContent=`${n+1} / ${D.slides.length}`}
+/* ---- alur: gedung -> zoom pintu -> front office -> slide ---- */
+function start(){if(state!=="cover")return;state="zooming";$("#stage").classList.add("zoom");
+  setTimeout(()=>{state="deck";$("#stage").classList.add("inside");go(0)},D.settings.zoomSec*1000+300)}
+function reset(){state="cover";$("#stage").classList.remove("zoom","inside")}
+function jump(i){$("#stage").classList.add("zoom","inside");state="deck";go(i)}
+$("#stage").addEventListener("click",e=>{if(state==="cover"&&!e.target.closest("button"))start()});
+$("#next").onclick=()=>go(idx+1);$("#prev").onclick=()=>go(idx-1);$("#home").onclick=reset;
+$("#dots").onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$("#admin").classList.contains("open"))return;
+  if(state==="cover"&&["ArrowRight","Enter"," "].includes(e.key)){e.preventDefault();start()}
+  else if(state==="deck"){if(e.key==="ArrowRight"||e.key===" ")go(idx+1);if(e.key==="ArrowLeft")go(idx-1);if(e.key==="Home")reset()}});
+let tx=null;$("#deck").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+$("#deck").addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(idx+(d<0?1:-1));tx=null});
+/* ---- login admin ---- */
+$("#adminBtn").onclick=()=>{if(token){$("#admin").classList.toggle("open");renderAdmin()}else{$("#le").textContent="";$("#lh").textContent=API?"":"Mode demo, kata sandi: admin123";$("#login").classList.add("open");$("#pw").focus()}};
+$("#lc").onclick=()=>$("#login").classList.remove("open");
+$("#lf").onsubmit=async e=>{e.preventDefault();try{const r=await api("login",{password:$("#pw").value});
+  if(!r.ok)return $("#le").textContent=r.error||"Gagal masuk";token=r.token;$("#login").classList.remove("open");$("#pw").value="";$("#adminBtn").textContent="Admin";$("#admin").classList.add("open");renderAdmin()}catch(err){$("#le").textContent="Server tidak terjangkau: "+(err.message||err)}};
+/* ---- panel admin: sidebar + editor + pratinjau ---- */
+let pvMode="slide",dnd=null;
+const mvA=(a,i,j)=>{if(j<0||j>=a.length||i===j)return;const [x]=a.splice(i,1);a.splice(j,0,x)};
+function refresh(){render();renderAdmin()}
+function moveItem(k,i,j){if(k==="slides"){if(j<0||j>=D.slides.length)return;mvA(D.slides,i,j);sel=j}else mvA(D.slides[sel][k],i,j);refresh()}
+function slideAct(a){const S=D.slides;
+  if(a==="add"){S.splice(sel+1,0,{badge:String(S.length+1),title:"Slide baru",color:D.settings.accent,lead:"",bullets:[],cards:[["Kartu 1","Isi kartu"]],chipsLabel:"",chips:[],notes:[],align:"left"});sel++}
+  else if(a==="dup"){S.splice(sel+1,0,clone(S[sel]));sel++}
+  else if(a==="del"){if(S.length<2)return toast("Minimal satu slide");S.splice(sel,1);sel=Math.min(sel,S.length-1)}
+  else{const j=sel+(a==="up"?-1:1);if(j<0||j>=S.length)return;mvA(S,sel,j);sel=j}
+  refresh()}
+function pv(){const b=$("#pv");if(!b)return;const s=D.settings;
+  b.innerHTML=pvMode==="cover"?`<div class="pbg" style="background-image:url('${s.bg1||DB1}')"></div><div class="pcover"><div class="cbox"><h1>${esc(s.coverTitle)}</h1><p>${esc(s.coverSub)}</p></div></div>`:`<div class="pbg" style="background-image:url('${s.bg2||DB2}')"></div>`+slideHTML(D.slides[sel])}
+const LE=(k,label,arr,pair)=>`<div class="grp"><div class="gh"><b>${label} (${arr.length})</b><button class="mini primary" data-la="add" data-list="${k}">+ Tambah</button></div>${arr.map((it,i)=>`<div class="it" data-dl="${k}" data-di="${i}"><span class="hd" draggable="true" data-list="${k}" data-i="${i}" title="Seret untuk memindah">⠿</span><div class="fld">${pair?`<input data-list="${k}" data-i="${i}" data-p="0" placeholder="Judul" value="${esc(it[0])}"><textarea data-list="${k}" data-i="${i}" data-p="1" placeholder="Isi">${esc(it[1])}</textarea>`:`<input data-list="${k}" data-i="${i}" value="${esc(it)}">`}</div><div class="ctl"><button class="mini" data-la="up" data-list="${k}" data-i="${i}">▲</button><button class="mini" data-la="dn" data-list="${k}" data-i="${i}">▼</button><button class="mini" data-la="del" data-list="${k}" data-i="${i}">✕</button></div></div>`).join("")||'<small class="h">Belum ada. Klik + Tambah.</small>'}</div>`;
+function renderAdmin(){const st=$(".ed")?$(".ed").scrollTop:0,s=D.settings,c=D.slides[sel];
+  let side=`<h3>Mode admin</h3><div class="nv"><button data-tab="s" class="${tab==="s"?"on":""}">Slide</button><button data-tab="t" class="${tab==="t"?"on":""}">Tampilan</button></div>`;
+  side+=tab==="s"?`<div class="sll">${D.slides.map((x,i)=>`<div class="si ${i===sel?"on":""}" data-sel="${i}" data-dl="slides" data-di="${i}"><span class="hd" draggable="true" data-list="slides" data-i="${i}">⠿</span><span class="n">${i+1}. ${esc(x.title)}</span></div>`).join("")}</div><div class="tb"><button class="mini primary" data-sa="add">+ Slide</button><button class="mini" data-sa="dup">Gandakan</button><button class="mini" data-sa="up">▲</button><button class="mini" data-sa="dn">▼</button><button class="mini" data-sa="del">Hapus</button></div>`:`<div class="sll"><small class="h">Atur latar, warna, huruf, dan animasi. Hasilnya tampak di pratinjau.</small></div>`;
+  side+=`<div class="tb"><button class="mini primary" data-save style="flex:1">Simpan ke server</button><button class="mini" data-close>Lihat presentasi</button><button class="mini" data-reset>Bawaan</button><button class="mini" data-out>Keluar</button></div>`;
+  const ed=tab==="t"?`<h3>Tampilan</h3>`+`<label>Judul halaman awal</label><textarea data-s="coverTitle" style="min-height:3.4rem">${esc(s.coverTitle)}</textarea><label>Subjudul</label><textarea data-s="coverSub" style="min-height:3.4rem">${esc(s.coverSub)}</textarea>
+  <label>Warna aksen</label><input type="color" data-s="accent" value="${esc(s.accent)}">
+  <label>Kepekatan panel (${s.panelOpacity})</label><input type="range" min="0.2" max="0.95" step="0.01" data-s="panelOpacity" value="${s.panelOpacity}">
+  <label>Blur panel (${s.blur}px)</label><input type="range" min="0" max="30" step="1" data-s="blur" value="${s.blur}">
+  <label>Ukuran teks (${s.fontScale}x)</label><input type="range" min="0.7" max="1.5" step="0.05" data-s="fontScale" value="${s.fontScale}">
+  <label>Durasi zoom ke pintu (${s.zoomSec} dtk)</label><input type="range" min="1" max="6" step="0.2" data-s="zoomSec" value="${s.zoomSec}">
+  <label>Titik zoom, horizontal (${s.zoomX}%)</label><input type="range" min="0" max="100" step="1" data-s="zoomX" value="${s.zoomX}">
+  <label>Titik zoom, vertikal (${s.zoomY}%)</label><input type="range" min="0" max="100" step="1" data-s="zoomY" value="${s.zoomY}">
+  <label>Efek pergantian slide</label><select data-s="transition"><option value="slide" ${s.transition!=="fade"?"selected":""}>Geser</option><option value="fade" ${s.transition==="fade"?"selected":""}>Pudar</option></select>
+  <label>Huruf</label><select data-s="font">${[["sans","Modern"],["serif","Serif"],["round","Bulat"]].map(([v,n])=>`<option value="${v}" ${s.font===v?"selected":""}>${n}</option>`).join("")}</select>
+  <label>Putar otomatis (${s.autoplay} dtk, 0 = mati)</label><input type="range" min="0" max="30" step="1" data-s="autoplay" value="${s.autoplay}">
+  <label>Gelap latar front office (${s.shade})</label><input type="range" min="0.1" max="0.9" step="0.01" data-s="shade" value="${s.shade}">
+  ${[["bg1","Latar halaman awal (gedung)"],["bg2","Latar slide (front office)"]].map(([k,n])=>`<hr><label>${n}</label><input data-s="${k}" placeholder="${(s[k]||"").startsWith("data:")?"(gambar unggahan)":"Tempel URL gambar, atau unggah"}" value="${(s[k]||"").startsWith("data:")?"":esc(s[k])}"><input type="file" accept="image/*" data-bg="${k}" style="margin-top:.4rem"><div class="row"><button data-bgreset="${k}">Pakai gambar bawaan</button></div>`).join("")}`
+  :`<h3>Slide ${sel+1} dari ${D.slides.length}</h3><div class="grp"><label>Judul</label><input data-f="title" value="${esc(c.title)}"><label>Badge (huruf pendek)</label><input data-f="badge" value="${esc(c.badge)}"><label>Warna slide</label><input type="color" data-f="color" value="${esc(c.color||s.accent)}"><label>Rata teks</label><select data-f="align"><option value="left" ${c.align!=="center"?"selected":""}>Kiri</option><option value="center" ${c.align==="center"?"selected":""}>Tengah</option></select><label>Kalimat pembuka</label><textarea data-f="lead">${esc(c.lead)}</textarea></div>${LE("cards","Kartu",c.cards,1)}${LE("bullets","Poin",c.bullets,1)}<div class="grp"><label>Label chip</label><input data-f="chipsLabel" value="${esc(c.chipsLabel)}"></div>${LE("chips","Chip",c.chips,0)}${LE("notes","Catatan",c.notes,1)}`;
+  $("#admin").innerHTML=`<nav class="sb">${side}</nav><main class="ed">${ed}</main><section class="pvs"><div class="tb" style="margin-top:0"><button class="mini ${pvMode==="slide"?"primary":""}" data-pvm="slide">Slide ini</button><button class="mini ${pvMode==="cover"?"primary":""}" data-pvm="cover">Halaman awal</button></div><div class="pv" id="pv"></div><small class="h">Pratinjau langsung. Klik Simpan ke server agar tersimpan.</small></section>`;
+  $(".ed").scrollTop=st;pv()}
+$("#admin").addEventListener("input",e=>{const t=e.target,d=t.dataset,c=D.slides[sel];
+  if(d.s){const k=d.s;D.settings[k]=t.type==="range"?+t.value:t.value;applySettings();pv();if(t.type==="range")t.previousElementSibling.textContent=t.previousElementSibling.textContent.replace(/\(.*\)/,`(${t.value}${k==="blur"?"px":k==="fontScale"?"x":k==="zoomSec"||k==="autoplay"?" dtk":k==="zoomX"||k==="zoomY"?"%":""})`)}
+  else if(d.f){c[d.f]=t.value;if(d.f==="title"){const n=document.querySelector(".si.on .n");if(n)n.textContent=(sel+1)+". "+t.value}render();pv()}
+  else if(d.list){const L=c[d.list];if(d.p!=null)L[+d.i][+d.p]=t.value;else L[+d.i]=t.value;render();pv()}});
+$("#admin").addEventListener("click",async e=>{const t=e.target,d=t.dataset||{},si=t.closest("[data-sel]");
+  if(d.tab){tab=d.tab;pvMode=tab==="t"?"cover":"slide";renderAdmin()}
+  else if(d.pvm){pvMode=d.pvm;renderAdmin()}
+  else if(d.sa)slideAct(d.sa);
+  else if(d.la){const k=d.list,i=+d.i,arr=D.slides[sel][k];
+    if(d.la==="add"){arr.push(k==="chips"?"Chip baru":["Judul baru","Isi"]);refresh()}
+    else if(d.la==="del"){arr.splice(i,1);refresh()}else moveItem(k,i,i+(d.la==="up"?-1:1))}
+  else if(si&&!t.classList.contains("hd")){sel=+si.dataset.sel;pvMode="slide";renderAdmin();$(".ed").scrollTop=0}
+  else if(d.bgreset){D.settings[d.bgreset]="";applySettings();renderAdmin()}
+  else if(d.reset!=null){D=clone(DEFAULT);sel=0;applySettings();refresh();toast("Dikembalikan ke bawaan (belum disimpan)")}
+  else if(d.close!=null){$("#admin").classList.remove("open");if(state==="deck")go(sel)}
+  else if(d.out!=null){token=null;$("#admin").classList.remove("open");$("#adminBtn").textContent="Masuk"}
+  else if(d.save!=null){try{const r=await api("save",{token,data:D});toast(r.ok?"Tersimpan di server":(r.error||"Gagal menyimpan"));if(!r.ok&&/Sesi/.test(r.error||"")){token=null;$("#adminBtn").textContent="Masuk"}}catch(err){toast("Server tidak terjangkau")}}});
+$("#admin").addEventListener("dragstart",e=>{const d=e.target.dataset;if(d&&d.list&&e.target.classList.contains("hd")){dnd={list:d.list,i:+d.i};e.dataTransfer.setData("text/plain","x");e.dataTransfer.effectAllowed="move"}});
+$("#admin").addEventListener("dragover",e=>{const w=e.target.closest("[data-dl]");document.querySelectorAll(".over").forEach(x=>x.classList.remove("over"));if(w&&dnd&&w.dataset.dl===dnd.list){e.preventDefault();w.classList.add("over")}});
+$("#admin").addEventListener("drop",e=>{const w=e.target.closest("[data-dl]");if(!w||!dnd||w.dataset.dl!==dnd.list)return;e.preventDefault();const f=dnd;dnd=null;moveItem(f.list,f.i,+w.dataset.di)});
+$("#admin").addEventListener("dragend",()=>{dnd=null;document.querySelectorAll(".over").forEach(x=>x.classList.remove("over"))});
+function shrink(f,max,q){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",q))};im.onerror=no;im.src=u})}
+$("#admin").addEventListener("change",async e=>{const k=e.target.dataset.bg;if(!k||!e.target.files[0])return;
+  try{const f=e.target.files[0];let u=await shrink(f,1100,.6);if(u.length>170000)u=await shrink(f,900,.45);D.settings[k]=u;applySettings();renderAdmin();toast("Gambar dimuat ("+Math.round(u.length/1024)+" KB). Klik Simpan.")}catch(err){toast("Gambar gagal dibaca")}});
+/* ---- mulai ---- */
+(async()=>{try{const r=await api("get");D=r&&r.data&&r.data.slides?r.data:clone(DEFAULT)}catch(e){D=clone(DEFAULT);setTimeout(()=>toast("Server tidak terjangkau, memakai isi bawaan"),700)}D.settings={...DEFAULT.settings,...D.settings};applySettings();render()})();
+</script>
+</body>
+</html>
